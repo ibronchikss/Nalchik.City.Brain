@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: nalchik-map-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nalchik_map
+      POSTGRES_USER: nalchik
+      POSTGRES_PASSWORD: change_me_before_deploy
+    ports:
+      - "5432:5432"
+    volumes:
+      - nalchik_map_pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nalchik -d nalchik_map"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  nalchik_map_pgdata:
