@@ -353,6 +353,37 @@ body { letter-spacing:-.012em; }
   .top { bottom:calc(225px + var(--sab)); }
 }
 
+
+@media (min-width:900px){
+ .desktop-home{position:absolute;z-index:31;left:0;top:94px;bottom:82px;width:var(--desktop-sidebar);overflow:auto;padding:22px 18px 18px;background:var(--panel);border-right:1px solid var(--line);color:var(--text);scrollbar-width:thin}
+ .dh-eyebrow{font-size:9px;letter-spacing:.14em;font-weight:800;color:var(--muted)}
+ .dh-title-row{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+ .dh-title-row h2{font-size:21px;line-height:1.15;margin:0;letter-spacing:-.035em}
+ .dh-sun{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#fff3d8;color:#d98a20;font-size:19px}
+ .dh-intro{font-size:12px;line-height:1.55;color:var(--muted);margin:10px 0 16px}
+ .dh-search-hint{width:100%;display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--text);text-align:left;cursor:pointer}
+ .dh-search-icon{font-size:25px;width:28px;text-align:center}.dh-search-hint span:nth-child(2){display:flex;flex-direction:column;gap:3px;flex:1}
+ .dh-search-hint b{font-size:12px}.dh-search-hint small{font-size:10px;color:var(--muted)}
+ .dh-section-head{display:flex;justify-content:space-between;align-items:center;margin:19px 1px 10px;font-size:12px}.dh-section-head span{font-size:10px;color:var(--muted);font-weight:500}
+ .dh-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .dh-category-grid button{display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:9px;text-align:left;padding:10px;border:1px solid var(--line);border-radius:13px;background:transparent;color:var(--text);cursor:pointer;min-width:0}
+ .dh-category-grid button:hover,.dh-actions button:hover{background:rgba(48,126,235,.07);border-color:rgba(48,126,235,.25)}
+ .dh-icon{grid-row:1/3;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:white;font-size:17px;font-style:normal;font-weight:800}
+ .dh-icon.food{background:linear-gradient(145deg,#ff9b48,#e45b2d)}.dh-icon.shops{background:linear-gradient(145deg,#5b9cff,#2769d8)}.dh-icon.health{background:linear-gradient(145deg,#fa7180,#d83d57)}.dh-icon.edu{background:linear-gradient(145deg,#a17be9,#7050bd)}.dh-icon.leisure{background:linear-gradient(145deg,#53c98d,#218d65)}.dh-icon.stops{background:linear-gradient(145deg,#47b9d1,#2384a8)}
+ .dh-category-grid b{font-size:11px}.dh-category-grid small{font-size:9px;color:var(--muted);margin-top:2px}
+ .dh-feature{margin-top:16px;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+ .dh-mountains{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff;background:linear-gradient(130deg,#174a69,#267d83 55%,#a7c7a2);position:relative}
+ .dh-mountains:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 42%,#e0ebdc55 43% 58%,transparent 59%),linear-gradient(35deg,transparent 48%,#e0ebdc44 49% 66%,transparent 67%)}
+ .dh-mountains span,.dh-mountains small{position:relative;z-index:1}.dh-mountains span{font-size:34px}.dh-mountains small{font-size:8px;letter-spacing:.13em;font-weight:800}
+ .dh-feature-copy{padding:11px 12px}.dh-feature-copy b{font-size:12px}.dh-feature-copy p{font-size:10px;line-height:1.45;color:var(--muted);margin:5px 0 8px}.dh-feature-copy button{border:0;background:none;color:#2878db;font-weight:750;font-size:10px;padding:0;cursor:pointer}
+ .dh-actions{display:flex;flex-direction:column;gap:5px}.dh-actions button{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid transparent;border-radius:12px;padding:8px 9px;background:transparent;color:var(--text);cursor:pointer}
+ .dh-actions button>span:first-child{width:30px;height:30px;border-radius:10px;background:rgba(48,126,235,.1);color:#347fe1;display:grid;place-items:center;font-size:18px}
+ .dh-actions button>span:nth-child(2){display:flex;flex-direction:column;gap:3px;flex:1}.dh-actions b{font-size:11px}.dh-actions small{font-size:9px;color:var(--muted)}.dh-actions i{font-style:normal;color:var(--muted)}
+ .dh-footer{margin-top:14px;padding-top:11px;border-top:1px solid var(--line);font-size:9px;color:var(--muted);display:flex;align-items:center;gap:6px}.dh-footer i{width:6px;height:6px;border-radius:50%;background:#20b875}
+}
+@media(max-width:899px){.desktop-home{display:none!important}}
+
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -366,6 +397,30 @@ body { letter-spacing:-.012em; }
   </div>
   <span class="desktop-online"><i></i> Онлайн</span>
 </header>
+
+
+<aside class="desktop-home" id="desktop-home" aria-label="Главная панель">
+ <div class="dh-eyebrow">ВАШ ГОРОД НА КАРТЕ</div><div class="dh-title-row"><h2>Исследуйте Нальчик</h2><span class="dh-sun">☀</span></div>
+ <p class="dh-intro">Находите места, изучайте районы и планируйте поездки по Кабардино-Балкарии.</p>
+ <button class="dh-search-hint" id="dh-search-hint" type="button"><span class="dh-search-icon">⌕</span><span><b>Что вы ищете?</b><small>Улицу, дом, организацию или место</small></span><span>↗</span></button>
+ <div class="dh-section-head"><b>Быстрый поиск</b><span>Категории</span></div>
+ <div class="dh-category-grid">
+  <button type="button" data-quick-cat="food"><i class="dh-icon food">✦</i><b>Еда</b><small>Кафе и рестораны</small></button>
+  <button type="button" data-quick-cat="shops"><i class="dh-icon shops">▣</i><b>Магазины</b><small>Покупки рядом</small></button>
+  <button type="button" data-quick-cat="health"><i class="dh-icon health">✚</i><b>Здоровье</b><small>Аптеки и клиники</small></button>
+  <button type="button" data-quick-cat="edu"><i class="dh-icon edu">⌂</i><b>Образование</b><small>Школы и вузы</small></button>
+  <button type="button" data-quick-cat="leisure"><i class="dh-icon leisure">♧</i><b>Отдых</b><small>Парки и культура</small></button>
+  <button type="button" data-quick-cat="stops"><i class="dh-icon stops">↗</i><b>Транспорт</b><small>Остановки и вокзалы</small></button>
+ </div>
+ <div class="dh-feature"><div class="dh-mountains"><span>🏔️</span><small>КАБАРДИНО-БАЛКАРИЯ</small></div><div class="dh-feature-copy"><b>Откройте горы Кавказа</b><p>Эльбрус, Чегет, ущелья и туристические маршруты.</p><button id="dh-tourism" type="button">Исследовать регион →</button></div></div>
+ <div class="dh-section-head"><b>Полезные действия</b></div>
+ <div class="dh-actions">
+  <button id="dh-route" type="button"><span>⇢</span><span><b>Построить маршрут</b><small>Между адресами и местами</small></span><i>›</i></button>
+  <button id="dh-favorites" type="button"><span>☆</span><span><b>Избранные места</b><small>Ваши сохранённые точки</small></span><i>›</i></button>
+  <button id="dh-layers" type="button"><span>▱</span><span><b>Настроить карту</b><small>Слои, рельеф и 3D-здания</small></span><i>›</i></button>
+ </div>
+ <div class="dh-footer"><i></i> Карта готова к исследованию · NALCHIK MAP</div>
+</aside>
 
 <div class="top">
   <div class="search">
@@ -383,6 +438,7 @@ body { letter-spacing:-.012em; }
   <button class="rb" id="b-compass" type="button" aria-label="Повернуть на север" title="Север"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><g class="needle" id="needle"><path d="M12 3l4 9h-8z" fill="#e5484d" stroke="none"/><path d="M12 21l-4-9h8z" fill="currentColor" stroke="none" opacity=".45"/></g></svg></button>
   <button class="rb zoom" id="b-zin" type="button" aria-label="Приблизить" data-icon="plus"></button>
   <button class="rb zoom" id="b-zout" type="button" aria-label="Отдалить" data-icon="minus"></button>
+  <button class="rb" id="b-terrain" type="button" aria-label="Рельеф гор" aria-pressed="true" title="Рельеф гор"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5 9 7l3.2 6 2.2-4 7.1 10.5H2.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m7.2 10.5 1.8 1.8 1.8-1.8M13.2 12.5l1.2 1.2 1.2-1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
   <button class="rb" id="b-3d" type="button" aria-label="Объёмные здания" aria-pressed="false" title="3D" data-icon="cube"></button>
   <button class="rb" id="b-theme" type="button" aria-label="Сменить тему" title="Светлая / тёмная" data-icon="moon"></button>
   <button class="rb" id="b-locate" type="button" aria-label="Где я" title="Где я" data-icon="locate"></button>
@@ -953,8 +1009,31 @@ body { letter-spacing:-.012em; }
     if (s) { s.setData(customGeoJSON()); }
     save('ncb-custom-v1', state.custom);
   }
+
+  var terrainEnabled = true;
+  function installTerrain() {
+    try {
+      if (!map.getSource('ncb-dem')) map.addSource('ncb-dem', {
+        type:'raster-dem',
+        tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+        tileSize:256,maxzoom:15,encoding:'terrarium',
+        attribution:'Elevation data: AWS Terrain Tiles'
+      });
+      if (!map.getLayer('ncb-hillshade')) {
+        var before = map.getLayer('water') ? 'water' : undefined;
+        map.addLayer({id:'ncb-hillshade',type:'hillshade',source:'ncb-dem',
+          paint:{'hillshade-exaggeration':0.32,'hillshade-shadow-color':'#53645b','hillshade-highlight-color':'#ffffff','hillshade-accent-color':'#a5b6a5','hillshade-illumination-direction':315}
+        },before);
+      }
+      if (map.setTerrain) map.setTerrain(terrainEnabled ? {source:'ncb-dem',exaggeration:1.18} : null);
+      if (map.getLayer('ncb-hillshade')) map.setLayoutProperty('ncb-hillshade','visibility',terrainEnabled?'visible':'none');
+    } catch(e) { console.warn('Terrain layer unavailable',e); }
+    var b=document.getElementById('b-terrain'); if(b)b.setAttribute('aria-pressed',terrainEnabled?'true':'false');
+  }
+
   map.on('style.load', function () {
     styleReady = true;
+    installTerrain();
     addOverlays();
     applyState();
   });
@@ -1172,6 +1251,17 @@ body { letter-spacing:-.012em; }
     if (tab === 'admin') { renderAdmin(); }
     if (tab === 'favorites') { renderFavorites(); }
   }
+
+  var dhs=document.getElementById('dh-search-hint'); if(dhs)dhs.addEventListener('click',function(){$('q').focus();});
+  var dht=document.getElementById('dh-tourism'); if(dht)dht.addEventListener('click',function(){$('tourism-toggle').click();});
+  var dhr=document.getElementById('dh-route'); if(dhr)dhr.addEventListener('click',function(){$('route-box').hidden=false;$('route-from').focus();});
+  var dhf=document.getElementById('dh-favorites'); if(dhf)dhf.addEventListener('click',function(){setTab('favorites');});
+  var dhl=document.getElementById('dh-layers'); if(dhl)dhl.addEventListener('click',function(){setTab('layers');});
+  document.querySelectorAll('.dh-category-grid [data-quick-cat]').forEach(function(b){b.addEventListener('click',function(){
+    var key=b.getAttribute('data-quick-cat'),quick=document.querySelector('.quick-cat[data-quick-cat="'+key+'"]');
+    if(quick)quick.click();else{state.cat=key;applyPoi();map.easeTo({zoom:14.5});}
+  });});
+
   document.querySelectorAll('#tabs button').forEach(function (b) { b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); }); });
   document.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { setTab('map'); }); });
   function afterPick() { if (window.matchMedia && window.matchMedia('(max-width: 899px)').matches) { setTab('map'); } }
@@ -1362,6 +1452,11 @@ body { letter-spacing:-.012em; }
   }
   document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.addEventListener('click', function () { setTheme(b.getAttribute('data-theme-set')); }); });
   $('b-theme').addEventListener('click', function () { setTheme(theme === 'dark' ? 'light' : 'dark'); });
+
+  $('b-terrain').addEventListener('click', function () {
+    terrainEnabled = !terrainEnabled; installTerrain();
+    toast(terrainEnabled ? 'Рельеф гор включён' : 'Рельеф гор выключен');
+  });
   $('b-3d').addEventListener('click', function () {
     state.layers.buildings3d = !state.layers.buildings3d; saveLayers();
     map.easeTo({ pitch: state.layers.buildings3d ? 55 : 0, zoom: state.layers.buildings3d ? Math.max(map.getZoom(), 16) : map.getZoom() });
@@ -1663,7 +1758,7 @@ body { letter-spacing:-.012em; }
     default:['#64748B','<circle cx="12" cy="12" r="5"/>']
   };
   function svgData(bg, path){
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="'+bg+'" stroke="#fff" stroke-width="4"/><g transform="translate(16 16)" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">'+path+'</g></svg>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="72" height="80" viewBox="0 0 72 80"><defs><filter id="s" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#10243a" flood-opacity=".28"/></filter></defs><path d="M36 4C18 4 5 17 5 34c0 21 31 42 31 42s31-21 31-42C67 17 54 4 36 4Z" fill="'+bg+'" stroke="#fff" stroke-width="4" filter="url(#s)"/><circle cx="36" cy="33" r="17" fill="#fff" fill-opacity=".16"/><g transform="translate(20 17)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+path+'</g></svg>';
   }
   var classToIcon = {
     restaurant:'restaurant',fast_food:'restaurant',sushi:'restaurant',bar:'restaurant',bakery:'cafe',cafe:'cafe',
