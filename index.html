@@ -75,7 +75,11 @@
   .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 17px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 1px 6px rgba(20,30,50,.1); white-space: nowrap; }
-  .chip .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .chip .chip-icon { width:22px;height:22px;display:grid;place-items:center;border-radius:8px;
+    background:var(--chip-bg,rgba(55,125,230,.13));color:var(--chip-color,#4386e8);
+    font-size:14px;line-height:1;flex:none; }
+  .chip { gap:8px; height:38px; padding:0 12px; border-radius:13px; font-weight:650; }
+  .chip[aria-pressed="true"] .chip-icon { background:var(--accent);color:#fff; }
   .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
 
   /* Кнопки справа */
@@ -146,7 +150,35 @@
   .maplibregl-ctrl-scale, .maplibregl-ctrl-attrib { background: var(--panel); color: var(--muted); }
   .maplibregl-ctrl-attrib a { color: var(--fg); }
   :root[data-theme="dark"] .maplibregl-ctrl-attrib-button { filter: invert(1); }
-  .route-box { position:absolute; z-index:26; left:max(10px,var(--sal)); right:max(10px,var(--sar)); top:calc(118px + var(--sat)); max-width:560px; background:var(--panel); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:14px; max-height:58vh; overflow:auto; }
+  .route-box { position:absolute; z-index:37; left:max(10px,var(--sal)); right:max(10px,var(--sar)); top:calc(118px + var(--sat)); max-width:560px; background:var(--panel); border:1px solid var(--line); border-radius:22px; box-shadow:0 18px 60px rgba(4,14,30,.28); padding:17px; max-height:76vh; overflow:auto; backdrop-filter:blur(20px); }
+  .route-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:15px}
+  .route-head-copy{flex:1;min-width:0}.route-kicker{font-size:10px;font-weight:800;letter-spacing:.13em;color:var(--accent);text-transform:uppercase}
+  .route-box h3{margin:3px 0 0;font-size:19px;letter-spacing:-.03em}
+  .route-close{width:34px;height:34px;border:0;border-radius:11px;background:var(--panel-2);color:var(--fg);font-size:17px}
+  .route-modebar{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}
+  .route-mode{display:flex;align-items:center;justify-content:center;gap:7px;min-height:43px;border:1px solid var(--line);border-radius:13px;background:var(--panel-2);color:var(--fg);font-size:12px;font-weight:700}
+  .route-mode[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .route-entry{display:grid;grid-template-columns:24px minmax(0,1fr) 36px;gap:8px;align-items:center}
+  .route-entry-stack{display:grid;gap:8px;position:relative}
+  .route-entry-stack:before{content:"";position:absolute;left:11px;top:17px;bottom:17px;border-left:1px dashed var(--muted);opacity:.7}
+  .route-point{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;z-index:1;background:var(--panel-2);color:var(--accent);font-size:12px;font-weight:900;border:1px solid var(--line)}
+  .route-point.end{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .route-entry input{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--panel-2);padding:0 12px;color:var(--fg);min-width:0}
+  .route-swap{height:36px;width:36px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--muted);font-size:18px}
+  .route-actions{display:flex;gap:8px;margin:12px 0 14px}
+  .route-actions button{height:40px;border-radius:12px;padding:0 13px;font-weight:700}
+  .route-build{flex:1;border:0;background:var(--accent);color:var(--accent-fg)}
+  .route-current{border:1px solid var(--line);background:var(--panel-2);color:var(--fg)}
+  .route-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .route-summary strong{display:block;font-size:23px;letter-spacing:-.04em}
+  .route-summary span{color:var(--muted);font-size:11px}
+  .route-summary .route-stat{display:flex;align-items:center;gap:9px}
+  .route-stat-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--accent-soft);color:var(--accent)}
+  .route-steps{display:grid;gap:0;margin-top:8px}
+  .route-step{display:grid;grid-template-columns:28px 1fr auto;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+  .route-step-icon{width:27px;height:27px;border-radius:9px;background:var(--panel-2);display:grid;place-items:center;color:var(--accent)}
+  .route-step b{font-size:11px}.route-step small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.route-step em{font-size:10px;color:var(--muted);font-style:normal}
+  .route-status{font-size:11px;line-height:1.5;color:var(--muted);margin:10px 0 0}
   .route-box h3 { margin:0 0 10px; font-size:17px; }
   .route-fields { display:grid; gap:8px; }
   .route-fields input { width:100%; min-width:0; height:40px; border:1px solid var(--line); border-radius:10px; background:var(--panel-2); padding:0 10px; }
@@ -164,7 +196,7 @@
   .dotmark { width: 18px; height: 18px; border-radius: 50%; background: #2b6def; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(43,109,239,.25); }
 
   @media (min-width: 900px) {
-    .route-box { left:420px; right:auto; width:390px; top:18px; }
+    .route-box { left:calc(var(--desktop-sidebar) + 22px); right:auto; width:420px; top:18px; max-height:calc(100% - 36px); }
     .sheet, .card { right: auto; width: 392px; top: calc(130px + var(--sat)); bottom: 94px; max-height: none; }
     .card { top: auto; bottom: 94px; max-height: 60%; }
     .sheet { bottom: 94px; max-height: calc(100% - 230px); }
@@ -405,12 +437,12 @@ body { letter-spacing:-.012em; }
  <button class="dh-search-hint" id="dh-search-hint" type="button"><span class="dh-search-icon">⌕</span><span><b>Что вы ищете?</b><small>Улицу, дом, организацию или место</small></span><span>↗</span></button>
  <div class="dh-section-head"><b>Быстрый поиск</b><span>Категории</span></div>
  <div class="dh-category-grid">
-  <button type="button" data-quick-cat="food"><i class="dh-icon food">✦</i><b>Еда</b><small>Кафе и рестораны</small></button>
-  <button type="button" data-quick-cat="shops"><i class="dh-icon shops">▣</i><b>Магазины</b><small>Покупки рядом</small></button>
+  <button type="button" data-quick-cat="food"><i class="dh-icon food">🍽️</i><b>Еда</b><small>Кафе и рестораны</small></button>
+  <button type="button" data-quick-cat="shops"><i class="dh-icon shops">🛍️</i><b>Магазины</b><small>Покупки рядом</small></button>
   <button type="button" data-quick-cat="health"><i class="dh-icon health">✚</i><b>Здоровье</b><small>Аптеки и клиники</small></button>
-  <button type="button" data-quick-cat="edu"><i class="dh-icon edu">⌂</i><b>Образование</b><small>Школы и вузы</small></button>
-  <button type="button" data-quick-cat="leisure"><i class="dh-icon leisure">♧</i><b>Отдых</b><small>Парки и культура</small></button>
-  <button type="button" data-quick-cat="stops"><i class="dh-icon stops">↗</i><b>Транспорт</b><small>Остановки и вокзалы</small></button>
+  <button type="button" data-quick-cat="edu"><i class="dh-icon edu">🎓</i><b>Образование</b><small>Школы и вузы</small></button>
+  <button type="button" data-quick-cat="leisure"><i class="dh-icon leisure">🌳</i><b>Отдых</b><small>Парки и культура</small></button>
+  <button type="button" data-quick-cat="stops"><i class="dh-icon stops">🚌</i><b>Транспорт</b><small>Остановки и вокзалы</small></button>
  </div>
  <div class="dh-feature"><div class="dh-mountains"><span>🏔️</span><small>КАБАРДИНО-БАЛКАРИЯ</small></div><div class="dh-feature-copy"><b>Откройте горы Кавказа</b><p>Эльбрус, Чегет, ущелья и туристические маршруты.</p><button id="dh-tourism" type="button">Исследовать регион →</button></div></div>
  <div class="dh-section-head"><b>Полезные действия</b></div>
@@ -446,12 +478,23 @@ body { letter-spacing:-.012em; }
 
 <div class="banner" id="banner" role="status" hidden></div>
 <div class="route-box" id="route-box" hidden>
-  <div style="display:flex;align-items:center;gap:8px"><h3 style="flex:1">Маршрут до места назначения</h3><button class="xbtn" id="route-close" type="button" aria-label="Закрыть">✕</button></div>
-  <div class="route-fields"><input id="route-from" placeholder="Откуда: текущее местоположение или адрес"><input id="route-to" placeholder="Куда: адрес или название места"></div>
-  <div class="row"><button class="btn primary" id="route-build" type="button">Построить маршрут</button><button class="btn" id="route-use-me" type="button">Моё местоположение</button></div>
-  <div class="route-summary"><div><strong id="route-distance">— км</strong><span>Расстояние</span></div><div><strong id="route-duration">— мин</strong><span>Расчётное время</span></div></div>
-  <div class="route-options"><button type="button" aria-pressed="true" disabled>Автомобиль</button><button type="button" disabled title="Пешеходный движок будет подключён отдельно">Пешком — позже</button></div>
-  <p class="status" id="route-status">Введите начальную и конечную точки. Поиск выполняется по адресу или названию.</p>
+  <div class="route-head"><div class="route-head-copy"><div class="route-kicker">Планирование поездки</div><h3>Построить маршрут</h3></div><button class="route-close" id="route-close" type="button" aria-label="Закрыть">✕</button></div>
+  <div class="route-modebar" role="group" aria-label="Способ передвижения">
+    <button class="route-mode" type="button" data-route-mode="driving" aria-pressed="true">🚗 Авто</button>
+    <button class="route-mode" type="button" data-route-mode="walking" aria-pressed="false">🚶 Пешком</button>
+    <button class="route-mode" type="button" data-route-mode="cycling" aria-pressed="false">🚲 Велосипед</button>
+  </div>
+  <div class="route-entry-stack">
+    <div class="route-entry"><span class="route-point">A</span><input id="route-from" placeholder="Откуда вы отправляетесь" autocomplete="off"><button class="route-swap" id="route-swap" type="button" title="Поменять местами">⇅</button></div>
+    <div class="route-entry"><span class="route-point end">B</span><input id="route-to" placeholder="Куда хотите попасть" autocomplete="off"><span></span></div>
+  </div>
+  <div class="route-actions"><button class="route-build" id="route-build" type="button">Найти маршрут <span>→</span></button><button class="route-current" id="route-use-me" type="button" title="Моё местоположение">◎ Моя геопозиция</button></div>
+  <div class="route-summary">
+    <div class="route-stat"><span class="route-stat-icon">↗</span><div><strong id="route-duration">—</strong><span>В пути</span></div></div>
+    <div class="route-stat"><span class="route-stat-icon">⌁</span><div><strong id="route-distance">—</strong><span>Расстояние</span></div></div>
+  </div>
+  <div class="route-steps" id="route-steps" hidden></div>
+  <p class="route-status" id="route-status">Укажите начальную и конечную точки. Можно вводить адреса, названия организаций или выбрать место на карте.</p>
 </div>
 <div class="tourism-banner" id="tourism-banner" hidden>🏔️ Туристический режим · КБР</div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -562,12 +605,12 @@ body { letter-spacing:-.012em; }
 
 <section class="home-dock" id="home-dock" aria-label="Быстрые категории">
   <div class="quick-categories">
-    <button class="quick-cat" type="button" data-quick-cat="food"><span class="qicon food">🍽</span><span>Еда</span></button>
-    <button class="quick-cat" type="button" data-quick-cat="shops"><span class="qicon shops">🛍</span><span>Магазины</span></button>
-    <button class="quick-cat" type="button" data-quick-cat="health"><span class="qicon health">✚</span><span>Аптеки</span></button>
-    <button class="quick-cat" type="button" data-quick-cat="edu"><span class="qicon edu">⌂</span><span>Образование</span></button>
+    <button class="quick-cat" type="button" data-quick-cat="food"><span class="qicon food">🍽️</span><span>Еда</span></button>
+    <button class="quick-cat" type="button" data-quick-cat="shops"><span class="qicon shops">🛍️</span><span>Магазины</span></button>
+    <button class="quick-cat" type="button" data-quick-cat="health"><span class="qicon health">🏥</span><span>Аптеки</span></button>
+    <button class="quick-cat" type="button" data-quick-cat="edu"><span class="qicon edu">🎓</span><span>Образование</span></button>
     <button class="quick-cat" type="button" data-quick-cat="leisure"><span class="qicon leisure">🌳</span><span>Отдых</span></button>
-    <button class="quick-cat" type="button" data-quick-cat="stops"><span class="qicon stops">▣</span><span>Транспорт</span></button>
+    <button class="quick-cat" type="button" data-quick-cat="stops"><span class="qicon stops">🚌</span><span>Транспорт</span></button>
   </div>
   <div class="home-shortcuts">
     <button type="button" id="shortcut-home">⌂ Дом</button>
@@ -1217,7 +1260,9 @@ body { letter-spacing:-.012em; }
     Object.keys(CHIP_TITLES).forEach(function (cat) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'chip'; b.setAttribute('data-cat', cat); b.setAttribute('aria-pressed', 'false');
-      var d = document.createElement('span'); d.className = 'dot'; d.style.background = POI_COLORS[cat];
+      var glyphs = {food:'🍽️',shops:'🛍️',edu:'🎓',health:'🏥',stops:'🚌',parking:'🅿️',fuel:'⛽',bank:'🏦',leisure:'🌳'};
+      var d = document.createElement('span'); d.className = 'chip-icon'; d.textContent = glyphs[cat] || '📍';
+      d.style.setProperty('--chip-color', POI_COLORS[cat]); d.style.setProperty('--chip-bg', POI_COLORS[cat]+'20');
       var t = document.createElement('span'); t.textContent = CHIP_TITLES[cat];
       b.appendChild(d); b.appendChild(t);
       b.addEventListener('click', function () { setCategory(state.cat === cat ? null : cat); });
@@ -1688,8 +1733,68 @@ body { letter-spacing:-.012em; }
   $('route-close').addEventListener('click',function(){$('route-box').hidden=true;});
   $('route-use-me').addEventListener('click',function(){if(!navigator.geolocation){$('route-status').textContent='Геолокация не поддерживается.';return;}$('route-status').textContent='Определяю местоположение…';navigator.geolocation.getCurrentPosition(function(p){routeOrigin={lat:p.coords.latitude,lng:p.coords.longitude,name:'Моё местоположение'};$('route-from').value='Моё местоположение';$('route-status').textContent='Начальная точка определена.';},function(){$('route-status').textContent='Не удалось получить геолокацию. Разрешите доступ или введите адрес.';},{enableHighAccuracy:true,timeout:12000});});
   function geocodeOne(q){return fetchJson(NOMINATIM+'/search?'+new URLSearchParams({q:q,format:'jsonv2',limit:'1',addressdetails:'1','accept-language':'ru'}).toString()).then(function(a){if(!a.length)throw new Error('Адрес не найден: '+q);return {lat:+a[0].lat,lng:+a[0].lon,name:a[0].name||q,display:a[0].display_name||q};});}
-  function routeSource(){if(!map.getSource('ncb-route')){map.addSource('ncb-route',{type:'geojson',data:{type:'FeatureCollection',features:[]}});map.addLayer({id:'ncb-route-casing',type:'line',source:'ncb-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffffff','line-width':10,'line-opacity':0.9}});map.addLayer({id:'ncb-route-line',type:'line',source:'ncb-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#2878ee','line-width':6}});}routeLayerReady=true;}
-  function buildRoute(){var from=$('route-from').value.trim(),to=$('route-to').value.trim();if(!from||!to){$('route-status').textContent='Заполните обе точки маршрута.';return;}$('route-status').textContent='Ищу адреса и рассчитываю путь по дорожной сети…';Promise.all([routeOrigin?Promise.resolve(routeOrigin):geocodeOne(from),routeDestination?Promise.resolve(routeDestination):geocodeOne(to)]).then(function(points){routeOrigin=points[0];routeDestination=points[1];var url='https://router.project-osrm.org/route/v1/driving/'+routeOrigin.lng+','+routeOrigin.lat+';'+routeDestination.lng+','+routeDestination.lat+'?overview=full&geometries=geojson&steps=true';return fetchJson(url).then(function(data){if(data.code!=='Ok'||!data.routes||!data.routes.length)throw new Error('Маршрут не найден.');var r=data.routes[0];routeSource();map.getSource('ncb-route').setData({type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:r.geometry}]});$('route-distance').textContent=(r.distance/1000).toFixed(1)+' км';$('route-duration').textContent=Math.round(r.duration/60)+' мин';$('route-status').textContent='Автомобильный маршрут рассчитан по дорожной сети. Данные маршрутизатора могут быть неполными; соблюдайте дорожные знаки.';var c=r.geometry.coordinates;var bounds=c.reduce(function(b,p){return b.extend(p);},new maplibregl.LngLatBounds(c[0],c[0]));map.fitBounds(bounds,{padding:{top:150,bottom:170,left:40,right:40},maxZoom:16});});}).catch(function(e){$('route-status').textContent='Не удалось построить маршрут: '+e.message;});}
+  function routeSource(){if(!map.getSource('ncb-route')){map.addSource('ncb-route',{type:'geojson',data:{type:'FeatureCollection',features:[]}});map.addLayer({id:'ncb-route-casing',type:'line',source:'ncb-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffffff','line-width':10,'line-opacity':0.9}});map.addLayer({id:'ncb-route-line',type:'line',source:'ncb-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['case',['boolean',['get','alternative'],false],'#8aa5d2','#2878ee'],'line-width':['case',['boolean',['get','alternative'],false],4,6],'line-opacity':['case',['boolean',['get','alternative'],false],.62,1]}});}routeLayerReady=true;}
+  var routeMode='driving';
+  var ROUTE_SERVERS={driving:'https://router.project-osrm.org/route/v1/driving/',walking:'https://routing.openstreetmap.de/routed-foot/route/v1/driving/',cycling:'https://routing.openstreetmap.de/routed-bike/route/v1/driving/'};
+  document.querySelectorAll('[data-route-mode]').forEach(function(btn){btn.addEventListener('click',function(){
+    routeMode=btn.getAttribute('data-route-mode');
+    document.querySelectorAll('[data-route-mode]').forEach(function(x){x.setAttribute('aria-pressed',String(x===btn));});
+    $('route-status').textContent='Способ передвижения изменён. Нажмите «Найти маршрут», чтобы пересчитать путь.';
+  });});
+  $('route-swap').addEventListener('click',function(){
+    var a=$('route-from').value,b=$('route-to').value;$('route-from').value=b;$('route-to').value=a;
+    var p=routeOrigin;routeOrigin=routeDestination;routeDestination=p;
+  });
+  function maneuverText(step){
+    var m=step.maneuver||{},t=m.type||'continue',d=m.modifier||'';
+    var dict={depart:'Начните движение',arrive:'Вы прибыли',turn:'Поверните','new name':'Продолжайте по дороге',merge:'Перестройтесь','on ramp':'Выезжайте на съезд','off ramp':'Съезжайте с дороги',fork:'Держитесь направления',roundabout:'На круговом движении',rotary:'На круговом движении',continue:'Продолжайте движение','end of road':'В конце дороги поверните'};
+    var phrase=dict[t]||'Продолжайте движение';
+    var dir={'left':'налево','slight left':'плавно налево','sharp left':'резко налево','right':'направо','slight right':'плавно направо','sharp right':'резко направо','straight':'прямо','uturn':'развернитесь'};
+    if(t==='turn'||t==='fork'||t==='roundabout'||t==='rotary'||t==='end of road'){phrase+=' '+(dir[d]||'по маршруту');}
+    var road=step.name?(' на '+step.name):'';
+    return phrase+road;
+  }
+  function renderRouteSteps(route){
+    var box=$('route-steps'),steps=[];
+    (route.legs||[]).forEach(function(leg){(leg.steps||[]).forEach(function(st){steps.push(st);});});
+    box.innerHTML='';
+    steps.slice(0,12).forEach(function(st,i){
+      var row=document.createElement('div');row.className='route-step';
+      var sym=(st.maneuver&&st.maneuver.type==='arrive')?'⚑':((st.maneuver&&st.maneuver.modifier==='left')?'↰':((st.maneuver&&st.maneuver.modifier==='right')?'↱':'↑'));
+      var copy=document.createElement('div');var b=document.createElement('b');b.textContent=maneuverText(st);var sm=document.createElement('small');sm.textContent=(st.name||'Участок маршрута');copy.appendChild(b);copy.appendChild(sm);
+      var ico=document.createElement('span');ico.className='route-step-icon';ico.textContent=sym;
+      var dist=document.createElement('em');dist.textContent=fmtLength(st.distance||0);
+      row.appendChild(ico);row.appendChild(copy);row.appendChild(dist);box.appendChild(row);
+    });
+    box.hidden=!steps.length;
+  }
+  function buildRoute(){
+    var from=$('route-from').value.trim(),to=$('route-to').value.trim();
+    if(!from||!to){$('route-status').textContent='Заполните обе точки маршрута.';return;}
+    $('route-build').disabled=true;$('route-build').textContent='Рассчитываем маршрут…';
+    $('route-status').textContent='Определяем адреса и ищем подходящий путь…';
+    $('route-steps').hidden=true;
+    Promise.all([routeOrigin?Promise.resolve(routeOrigin):geocodeOne(from),routeDestination?Promise.resolve(routeDestination):geocodeOne(to)]).then(function(points){
+      routeOrigin=points[0];routeDestination=points[1];
+      var base=ROUTE_SERVERS[routeMode]||ROUTE_SERVERS.driving;
+      var url=base+routeOrigin.lng+','+routeOrigin.lat+';'+routeDestination.lng+','+routeDestination.lat+'?overview=full&geometries=geojson&steps=true&alternatives=true';
+      return fetchJson(url).then(function(data){
+        if(data.code!=='Ok'||!data.routes||!data.routes.length)throw new Error('Маршрут не найден для выбранного способа передвижения.');
+        var r=data.routes[0];routeSource();
+        map.getSource('ncb-route').setData({type:'FeatureCollection',features:data.routes.map(function(rt,i){return {type:'Feature',properties:{alternative:i>0},geometry:rt.geometry};})});
+        $('route-distance').textContent=fmtLength(r.distance);
+        $('route-duration').textContent=Math.max(1,Math.round(r.duration/60))+' мин';
+        $('route-status').textContent='Маршрут построен. Проверьте дорожные знаки и фактическую доступность проходов и проездов.';
+        renderRouteSteps(r);
+        var c=r.geometry.coordinates;
+        var bounds=c.reduce(function(b,p){return b.extend(p);},new maplibregl.LngLatBounds(c[0],c[0]));
+        map.fitBounds(bounds,{padding:{top:130,bottom:150,left:40,right:70},maxZoom:16});
+        if(data.routes.length>1){$('route-status').textContent+=' Найдено альтернатив: '+(data.routes.length-1)+'. На карте показан основной маршрут.';}
+      });
+    }).catch(function(e){$('route-status').textContent='Не удалось построить маршрут: '+e.message;}).finally(function(){
+      $('route-build').disabled=false;$('route-build').innerHTML='Найти маршрут <span>→</span>';
+    });
+  }
   $('route-from').addEventListener('input',function(){routeOrigin=null;});
   $('route-to').addEventListener('input',function(){routeDestination=null;});
   $('route-build').addEventListener('click',buildRoute);
@@ -1761,14 +1866,14 @@ body { letter-spacing:-.012em; }
     return '<svg xmlns="http://www.w3.org/2000/svg" width="72" height="80" viewBox="0 0 72 80"><defs><filter id="s" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#10243a" flood-opacity=".28"/></filter></defs><path d="M36 4C18 4 5 17 5 34c0 21 31 42 31 42s31-21 31-42C67 17 54 4 36 4Z" fill="'+bg+'" stroke="#fff" stroke-width="4" filter="url(#s)"/><circle cx="36" cy="33" r="17" fill="#fff" fill-opacity=".16"/><g transform="translate(20 17)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+path+'</g></svg>';
   }
   var classToIcon = {
-    restaurant:'restaurant',fast_food:'restaurant',sushi:'restaurant',bar:'restaurant',bakery:'cafe',cafe:'cafe',
-    shop:'shop',grocery:'shop',clothing_store:'shop',florist:'shop',supermarket:'shop',
+    restaurant:'restaurant',fast_food:'restaurant',sushi:'restaurant',bar:'restaurant',beer:'restaurant',ice_cream:'cafe',bakery:'cafe',cafe:'cafe',
+    shop:'shop',grocery:'shop',clothing_store:'shop',florist:'shop',supermarket:'shop',furniture:'shop',gift:'shop',butcher:'shop',
     hospital:'hospital',doctors:'hospital',dentist:'hospital',pharmacy:'pharmacy',
     school:'school',college:'college',kindergarten:'school',library:'school',
-    park:'park',garden:'park',playground:'park',dog_park:'park',
-    museum:'museum',theatre:'museum',cinema:'museum',attraction:'attraction',monument:'attraction',zoo:'attraction',
-    bus:'bus',railway:'bus',railway_metro:'bus',parking:'parking',parking_garage:'parking',
-    fuel:'fuel',bank:'bank',post:'bank'
+    park:'park',garden:'park',playground:'park',dog_park:'park',stadium:'park',swimming:'park',amusement_park:'attraction',
+    museum:'museum',theatre:'museum',cinema:'museum',attraction:'attraction',monument:'attraction',zoo:'attraction',place_of_worship:'attraction',
+    bus:'bus',railway:'bus',railway_light:'bus',railway_metro:'bus',ferry:'bus',parking:'parking',parking_garage:'parking',
+    fuel:'fuel',bank:'bank',post:'bank',police:'default',fire_station:'default',town_hall:'museum',lodging:'attraction',doctors:'hospital',dentist:'hospital',veterinary:'hospital'
   };
   function installIcons(){
     if(!map.getSource('openmaptiles')) return;
@@ -1793,11 +1898,11 @@ body { letter-spacing:-.012em; }
       ['ncb-poi-major-icons','ncb-poi-minor-icons'].forEach(function(id){if(map.getLayer(id))map.removeLayer(id);});
       var before = map.getLayer('poi-major-label') ? 'poi-major-label' : undefined;
       map.addLayer({id:'ncb-poi-major-icons',type:'symbol',source:'openmaptiles','source-layer':'poi',minzoom:13.7,
-        filter:['all',['has','name'],['in',['get','class'],['literal',['hospital','pharmacy','school','college','kindergarten','bank','fuel','cinema','theatre','museum','attraction','stadium','zoo','park','restaurant','cafe','fast_food','shop','grocery','bus','railway','lodging','town_hall','police','fire_station','post','doctors','place_of_worship']]]],
-        layout:{'icon-image':match,'icon-size':['interpolate',['linear'],['zoom'],13.7,.34,16,.48,19,.58],'icon-anchor':'center','icon-allow-overlap':false,'icon-ignore-placement':false},paint:{'icon-opacity':.98}},before);
+        filter:['all',['has','name'],['in',['get','class'],['literal',['hospital','pharmacy','school','college','kindergarten','bank','fuel','cinema','theatre','museum','attraction','stadium','zoo','park','restaurant','cafe','fast_food','shop','grocery','bus','railway','lodging','town_hall','police','fire_station','post','doctors','place_of_worship','playground','garden','parking','parking_garage','fuel','bank','post','ferry','railway_light','ice_cream','bakery','bar','beer','supermarket','clothing_store','florist','veterinary','dentist','police','fire_station','town_hall']]]],
+        layout:{'icon-image':match,'icon-size':['interpolate',['linear'],['zoom'],12.8,.30,14,.40,16,.50,19,.62],'icon-anchor':'center','icon-allow-overlap':false,'icon-ignore-placement':false},paint:{'icon-opacity':.98}},before);
       map.addLayer({id:'ncb-poi-minor-icons',type:'symbol',source:'openmaptiles','source-layer':'poi',minzoom:16,
-        filter:['all',['has','name'],['!', ['in',['get','class'],['literal',['hospital','pharmacy','school','college','kindergarten','bank','fuel','cinema','theatre','museum','attraction','stadium','zoo','park','restaurant','cafe','fast_food','shop','grocery','bus','railway','lodging','town_hall','police','fire_station','post','doctors','place_of_worship']]]]],
-        layout:{'icon-image':match,'icon-size':.38,'icon-anchor':'center','icon-allow-overlap':false,'icon-ignore-placement':false},paint:{'icon-opacity':.96}},before);
+        filter:['all',['has','name'],['!', ['in',['get','class'],['literal',['hospital','pharmacy','school','college','kindergarten','bank','fuel','cinema','theatre','museum','attraction','stadium','zoo','park','restaurant','cafe','fast_food','shop','grocery','bus','railway','lodging','town_hall','police','fire_station','post','doctors','place_of_worship','playground','garden','parking','parking_garage','fuel','bank','post','ferry','railway_light','ice_cream','bakery','bar','beer','supermarket','clothing_store','florist','veterinary','dentist','police','fire_station','town_hall']]]]],
+        layout:{'icon-image':match,'icon-size':['interpolate',['linear'],['zoom'],15.5,.30,17,.38,19,.44],'icon-anchor':'center','icon-allow-overlap':false,'icon-ignore-placement':false},paint:{'icon-opacity':.96}},before);
       function filterIcons(){
         var cat=state.cat;
         var catClasses = {
